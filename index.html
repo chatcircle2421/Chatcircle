@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>chatcircle — Phase 1 Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <!-- ===================== SVG ICON SPRITE ===================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="icon-home"><path d="M3 10.5 12 3l9 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="icon-chat"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="icon-compass"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z" fill="currentColor"/></g>
+      <g id="icon-groups"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 5.5a3 3 0 0 1 0 5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 14.5a5.5 5.5 0 0 1 3.5 5.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-user"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-search"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-send"><path d="M22 2 11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2 15 22l-4-9-9-4 20-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="icon-emoji"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 14.5a4 4 0 0 0 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-more"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></g>
+      <g id="icon-settings"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L16.2 3h-3.9l-.4 2.5a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1c.6.5 1.3.9 2 1.2l.4 2.5h3.9l.4-2.5c.7-.3 1.4-.7 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></g>
+      <g id="icon-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-moon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="icon-back"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="icon-bell"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.7 21a2 2 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-shield"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="icon-lock"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></g>
+      <g id="icon-heart"><path d="M12 20s-7-4.4-9.2-8.5C1.3 8.7 2.8 5.5 6 5.5c2 0 3.2 1.2 4 2.3.8-1.1 2-2.3 4-2.3 3.2 0 4.7 3.2 3.2 6C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="icon-gamepad"><rect x="2.5" y="7" width="19" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 11v2M6 12h2M15.5 11.5h.01M18 13.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-translate"><path d="M4 5h7M7.5 5v1.5c0 3-2 5-3.5 6M5 9c0 1.5 1 3 2.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 19l4-9 4 9M14.5 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-ban"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m5.6 5.6 12.8 12.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-flag"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="icon-plus"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g>
+      <g id="icon-chevron"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="icon-clock"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="icon-crown"><path d="M3 18h18M5 18l-1.5-9 5 4L12 5l3.5 8 5-4L19 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="icon-x"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g>
+      <g id="icon-star"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="icon-sparkles"><path d="M12 3l1.8 4.5L18 9l-4.2 1.5L12 15l-1.8-4.5L6 9l4.2-1.5L12 3z" fill="currentColor"/><path d="M18 14l.9 2.2L21 17l-2.1.8L18 20l-.9-2.2L15 17l2.1-.8L18 14z" fill="currentColor"/></g>
+      <g id="icon-globe"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></g>
+      <g id="icon-check"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="icon-play"><path d="M7 4.5v15l12-7.5-12-7.5z" fill="currentColor"/></g>
+      <g id="icon-refresh"><path d="M20 11a8 8 0 0 0-14-4.5M4 5v3h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13a8 8 0 0 0 14 4.5M20 19v-3h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="icon-info"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-puzzle"><path d="M10 3a2 2 0 0 1 4 0v2h3a2 2 0 0 1 2 2v3h-2a2 2 0 0 0 0 4h2v3a2 2 0 0 1-2 2h-3v-2a2 2 0 0 0-4 0v2H7a2 2 0 0 1-2-2v-3H3a2 2 0 0 1 0-4h2V7a2 2 0 0 1 2-2h3V3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="icon-quiz"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9h6M9 12h6M9 15h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-dice"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/></g>
+      <g id="icon-handshake"><path d="M3 11l4-4 4 3 4-3 6 5-3 3-3-2-3 2-3-2-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="icon-signal"><path d="M4 18h2v-3H4zM9 18h2V11H9zM14 18h2V8h-2zM19 18h2V5h-2z" fill="currentColor"/></g>
+      <g id="icon-wifi"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8 8 0 0 1 12 0M9 16a3.5 3.5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></g>
+      <g id="icon-battery"><rect x="3" y="8" width="16" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="10" height="4" rx="1" fill="currentColor"/><path d="M20 11v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-bolt"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></g>
+      <g id="icon-users"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 5.5a3 3 0 0 1 0 5.8" fill="none" stroke="currentColor" stroke-width="2"/></g>
+      <g id="icon-chart"><path d="M4 20V4M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 16v-4M12 16V8M16 16v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+      <g id="icon-fire"><path d="M12 3c1 3-1 4-1 6 0 1 1 2 2 2 1.5 0 2-1 2-2 2 1.5 3 3.5 3 6a6 6 0 0 1-12 0c0-2 1-3.5 2-5 1.5 1 2 1 3 0 .5-1 1-3-1-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+    </defs>
+  </svg>
+
+  <!-- ===================== STATUS BAR ===================== -->
+  <div class="statusbar">
+    <span>9:41</span>
+    <span class="sb-right">
+      <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-signal"/></svg>
+      <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-wifi"/></svg>
+      <svg viewBox="0 0 24 24" width="22" height="22"><use href="#icon-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- ===================== VIEWPORT / SCREENS ===================== -->
+  <main class="viewport" id="viewport">
+
+    <!-- ---------- SPLASH (overlay) ---------- -->
+    <div class="splash" id="splash">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z" fill="#fff"/><circle cx="9" cy="11.5" r="1.3" fill="#5B21B6"/><circle cx="12.5" cy="11.5" r="1.3" fill="#5B21B6"/><circle cx="16" cy="11.5" r="1.3" fill="#5B21B6"/></svg>
+      </div>
+      <div class="brand-name">chatcircle</div>
+      <div class="brand-tag">Find Your People. Share Your Vibe.</div>
+    </div>
+
+    <!-- ---------- 2. ONBOARDING ---------- -->
+    <section class="screen no-nav" id="screen-onboarding">
+      <div class="pad" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <div class="ob-page">
+          <div class="onboard-hero"><svg viewBox="0 0 24 24"><use href="#icon-chat"/></svg></div>
+          <h1 class="h1" style="text-align:center; margin-top:24px;">Meet &amp; Make Friends</h1>
+          <p class="body" style="text-align:center;">chatcircle is a cozy, text-first space to meet people, chat, and build real friendships.</p>
+        </div>
+        <div class="ob-page" style="display:none">
+          <div class="onboard-hero"><svg viewBox="0 0 24 24"><use href="#icon-gamepad"/></svg></div>
+          <h1 class="h1" style="text-align:center; margin-top:24px;">Play &amp; Connect</h1>
+          <p class="body" style="text-align:center;">Break the ice with built-in games — Tic-Tac-Toe, quizzes, Would You Rather and more.</p>
+        </div>
+        <div class="ob-page" style="display:none">
+          <div class="onboard-hero"><svg viewBox="0 0 24 24"><use href="#icon-shield"/></svg></div>
+          <h1 class="h1" style="text-align:center; margin-top:24px;">Safe &amp; Private</h1>
+          <p class="body" style="text-align:center;">Age-appropriate experiences, no photo sharing, and tools to stay in control of your vibe.</p>
+        </div>
+        <div class="dots" id="obDots"><span class="d active"></span><span class="d"></span><span class="d"></span></div>
+      </div>
+      <div class="pad" style="display:flex; gap:12px; align-items:center;">
+        <button class="btn btn-ghost" data-action="onboard-skip">Skip</button>
+        <button class="btn btn-primary" id="obNext" data-action="onboard-next">Next</button>
+      </div>
+    </section>
+
+    <!-- ---------- 3. AGE SELECTION & ASSURANCE ---------- -->
+    <section class="screen no-nav" id="screen-age">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Your Age</span></div>
+      </div>
+      <div class="pad">
+        <div class="banner"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-shield"/></svg></span><div>Age assurance helps us keep chatcircle safe and show you age-appropriate experiences. We never share your exact birthdate.</div></div>
+        <div class="h2" style="margin:20px 0 10px;">Select your age group</div>
+        <div class="age-grid">
+          <div class="age-card" data-action="select-age" data-group="16-17">
+            <div class="big">16–17</div><div class="lbl">Teen · supervised</div>
+          </div>
+          <div class="age-card" data-action="select-age" data-group="18+">
+            <div class="big">18+</div><div class="lbl">Adult</div>
+          </div>
+        </div>
+        <div class="placeholder-note" id="ageNote">Placeholder: age is verified by year-of-birth + assurance challenge. No ID image is required or stored in Phase 1.</div>
+        <div class="card flat" style="margin-top:16px; border:1px solid var(--border);">
+          <div class="row between"><span class="h2">Teen safety controls</span><svg viewBox="0 0 24 24" width="22" style="color:var(--primary)"><use href="#icon-lock"/></svg></div>
+          <p class="small text-2" style="margin:8px 0 0;">Users aged 16–17 get restricted matching, no unknown-adult DMs, and enhanced reporting. Adults cannot access teen-only spaces.</p>
+        </div>
+      </div>
+      <div class="pad"><button class="btn btn-primary" data-action="age-confirm">Continue</button></div>
+    </section>
+
+    <!-- ---------- 4. LOGIN / REGISTRATION ---------- -->
+    <section class="screen no-nav" id="screen-auth">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Welcome</span></div>
+      </div>
+      <div class="pad" style="flex:1;">
+        <div class="logo-mark" style="margin:10px auto 18px; width:72px; height:72px; border-radius:22px;">
+          <svg viewBox="0 0 24 24" width="40"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z" fill="#fff"/></svg>
+        </div>
+        <h1 class="h1" style="text-align:center;">Join chatcircle</h1>
+        <p class="body" style="text-align:center;">Find Your People. Share Your Vibe.</p>
+        <div class="segmented" style="margin:22px 0 18px;">
+          <button class="active">Login</button><button>Register</button>
+        </div>
+        <div class="field"><label>Phone number</label><input class="input" placeholder="+91 9XXXXXXXXX" /></div>
+        <div class="field"><label>OTP</label><input class="input" placeholder="6-digit code" /></div>
+        <button class="btn btn-primary" data-go="screen-username">Continue with OTP</button>
+        <div class="divider"></div>
+        <button class="btn btn-ghost"><svg viewBox="0 0 24 24" width="18"><use href="#icon-globe"/></svg> Continue with Google</button>
+        <p class="tiny muted" style="text-align:center; margin-top:14px;">By continuing you agree to our Community Guidelines &amp; Privacy Policy. chatcircle is text-first — no camera or photo needed.</p>
+      </div>
+    </section>
+
+    <!-- ---------- 5. USERNAME SETUP ---------- -->
+    <section class="screen no-nav" id="screen-username">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Pick a username</span></div>
+      </div>
+      <div class="pad" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+        <div class="avatar lg" style="margin-bottom:18px;">YU</div>
+        <div class="field" style="width:100%;">
+          <label style="text-align:left;">Your @username</label>
+          <input class="input" value="vibe_explorer" />
+          <div class="row between" style="margin-top:8px;"><span class="tiny" style="color:#34D399;">✓ Available</span><span class="tiny muted">Placeholder sample</span></div>
+        </div>
+        <p class="small text-2">Usernames are unique and shown instead of phone numbers to protect your privacy.</p>
+      </div>
+      <div class="pad"><button class="btn btn-primary" data-go="screen-home">Finish Setup</button></div>
+    </section>
+
+    <!-- ---------- 6. HOME ---------- -->
+    <section class="screen" id="screen-home">
+      <div class="app-bar">
+        <div class="bar-title"><span class="subtitle">Good morning,</span><span class="title">Aarav ✨</span></div>
+        <div class="spacer"></div>
+        <button class="icon-btn ghost" id="quickThemeIcon" data-action="quick-theme" title="Toggle theme"></button>
+        <button class="icon-btn ghost"><svg viewBox="0 0 24 24" width="22"><use href="#icon-bell"/></svg></button>
+      </div>
+      <div class="pad" style="padding-bottom:4px;">
+        <div class="search"><svg viewBox="0 0 24 24" width="18"><use href="#icon-search"/></svg><input placeholder="Search friends, groups, vibes…" /></div>
+      </div>
+      <div class="chip-row">
+        <span class="chip active">For You</span><span class="chip">Friends</span><span class="chip">Games</span><span class="chip">Groups</span><span class="chip">Wellness</span>
+      </div>
+      <div class="pad">
+        <div class="card tap" data-go="screen-thoughts" style="background:linear-gradient(135deg,var(--lavender-soft),var(--surface));">
+          <div class="row between"><div><div class="tag">Thoughts Corner</div><div class="h2" style="margin-top:6px;">Share a thought today</div></div><svg viewBox="0 0 24 24" width="26" style="color:var(--primary)"><use href="#icon-sparkles"/></svg></div>
+          <p class="small text-2" style="margin:8px 0 0;">A calm space to post text musings and see what friends are feeling.</p>
+        </div>
+        <div class="card tap" data-go="screen-wellness" style="margin-top:12px; background:linear-gradient(135deg,#E0F2FE,var(--surface));">
+          <div class="row between"><div><div class="tag coral">Wellness Corner</div><div class="h2" style="margin-top:6px;">1-min breathing</div></div><svg viewBox="0 0 24 24" width="26" style="color:var(--accent)"><use href="#icon-heart"/></svg></div>
+          <p class="small text-2" style="margin:8px 0 0;">Check in with your mood and take a mindful break.</p>
+        </div>
+      </div>
+      <div class="section-title">Suggested friends</div>
+      <div class="scroll-x" style="display:flex; gap:12px; padding:0 16px;">
+        <div class="card flat" style="flex:0 0 140px; text-align:center;">
+          <div class="avatar" style="margin:0 auto 8px; background:linear-gradient(135deg,#FF8A7A,#FF6B6B)">MR</div>
+          <div class="small" style="font-weight:700;">Myra R.</div><div class="tiny muted">Loves art 🎨</div>
+          <button class="btn tiny btn-outline" style="margin-top:8px;">Add</button>
+        </div>
+        <div class="card flat" style="flex:0 0 140px; text-align:center;">
+          <div class="avatar" style="margin:0 auto 8px; background:linear-gradient(135deg,#34D399,#0EA5E9)">KS</div>
+          <div class="small" style="font-weight:700;">Kabir S.</div><div class="tiny muted">Football ⚽</div>
+          <button class="btn tiny btn-outline" style="margin-top:8px;">Add</button>
+        </div>
+        <div class="card flat" style="flex:0 0 140px; text-align:center;">
+          <div class="avatar" style="margin:0 auto 8px; background:linear-gradient(135deg,#F6C453,#FF8A7A)">IN</div>
+          <div class="small" style="font-weight:700;">Isha N.</div><div class="tiny muted">Books 📚</div>
+          <button class="btn tiny btn-outline" style="margin-top:8px;">Add</button>
+        </div>
+      </div>
+      <div class="section-title">Your vibe feed</div>
+      <div class="list">
+        <div class="list-item" data-action="open-chat"><div class="avatar-wrap"><div class="avatar" style="background:linear-gradient(135deg,#A78BFA,#5B21B6)">AR</div><span class="online-dot"></span></div><div class="li-body"><div class="li-title">Ananya R.</div><div class="li-sub">just sent you a game invite! 🎮</div></div><span class="badge pri">1</span></div>
+        <div class="list-item"><div class="avatar-wrap"><div class="avatar" style="background:linear-gradient(135deg,#FF8A7A,#FF6B6B)">MR</div><span class="online-dot off"></span></div><div class="li-body"><div class="li-title">Myra R.</div><div class="li-sub">That movie recommendation was gold ✨</div></div><span class="tiny muted">2h</span></div>
+      </div>
+      <div class="placeholder-note">Sample feed &amp; suggestions are placeholder data for the prototype.</div>
+    </section>
+
+    <!-- ---------- 7. CHATS LIST ---------- -->
+    <section class="screen" id="screen-chats">
+      <div class="app-bar">
+        <div class="bar-title"><span class="title">Chats</span></div>
+      </div>
+      <div class="pad" style="padding-bottom:4px;">
+        <div class="row" style="gap:8px;">
+          <div class="search" style="flex:1;"><svg viewBox="0 0 24 24" width="18"><use href="#icon-search"/></svg><input id="startChatUser" placeholder="Start chat: friend's username" autocomplete="off" /></div>
+          <button class="btn sm btn-primary" id="startChatBtn">Start</button>
+        </div>
+      </div>
+      <div class="section-title">Messages</div>
+      <div class="list" id="convList"></div>
+    </section>
+
+    <!-- ---------- 8. INDIVIDUAL CHAT ---------- -->
+    <section class="screen no-nav" id="screen-chat">
+      <div class="app-bar" style="position:sticky;">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="avatar-wrap"><div class="avatar sm" style="background:linear-gradient(135deg,#A78BFA,#5B21B6)">?</div></div>
+        <div class="bar-title"><span class="title" style="font-size:16px;">Chat</span><span class="subtitle" style="color:var(--text-2);">text only</span></div>
+        <div class="spacer"></div>
+        <button class="timer-pill" id="chatTimerPill" data-action="chat-timer-open" style="cursor:pointer;">⏱ --:--</button>
+        <button class="icon-btn ghost" data-action="chat-menu"><svg viewBox="0 0 24 24" width="22"><use href="#icon-more"/></svg></button>
+      </div>
+      <div class="chat-scroll" id="chatScroll"></div>
+      <div class="chat-tip tiny muted">Text, emoji, GIFs &amp; stickers · no photos, voice or video · messages are filtered for abuse</div>
+      <div class="composer">
+        <button class="icon-btn ghost" data-action="open-emoji" title="Emoji"><svg viewBox="0 0 24 24" width="24"><use href="#icon-emoji"/></svg></button>
+        <button class="icon-btn ghost" id="mediaBtn" title="GIFs and stickers" style="font-size:11px;font-weight:800;">GIF</button>
+        <div class="input-wrap">
+          <input id="chatInput" placeholder="Message" autocomplete="off" maxlength="1000" />
+        </div>
+        <button class="send" id="chatSend" aria-label="Send"><svg viewBox="0 0 24 24" width="22"><use href="#icon-send"/></svg></button>
+      </div>
+      <div id="mediaPanel" style="display:none;padding:8px 12px;border-top:1px solid var(--border,#2a2a40);background:var(--surface,#fff);max-height:280px;overflow:auto;">
+        <div class="row" style="gap:8px;margin-bottom:8px;">
+          <button class="btn sm btn-ghost" id="mediaTabGif">GIFs</button>
+          <button class="btn sm btn-ghost" id="mediaTabSticker">Stickers</button>
+          <button class="btn sm btn-ghost" id="mediaClose" style="margin-left:auto;">Close</button>
+        </div>
+        <div class="search" style="margin-bottom:8px;"><input id="mediaQuery" placeholder="Search GIFs or stickers" autocomplete="off" maxlength="50" /></div>
+        <div id="mediaStatus" class="tiny muted" style="margin-bottom:6px;"></div>
+        <div id="mediaGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;"></div>
+      </div>
+      <div class="emoji-picker" id="emojiPicker">
+        <button>😊</button><button>😂</button><button>🥰</button><button>😎</button><button>🤔</button><button>👍</button><button>🎉</button><button>🔥</button>
+        <button>💜</button><button>✨</button><button>😅</button><button>🙌</button><button>📚</button><button>🎮</button><button>🌟</button><button>🍕</button>
+      </div>
+    </section>
+
+    <!-- ---------- 10. GAME CATALOGUE ---------- -->
+    <section class="screen" id="screen-games">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Play a Game</span></div>
+        <div class="spacer"></div>
+        <span class="tag premium">Premium</span>
+      </div>
+      <div class="segmented" style="margin:12px 16px;">
+        <button class="active">Free</button><button>Premium</button><button>All</button>
+      </div>
+      <div class="section-title">Free games</div>
+      <div class="game-grid">
+        <div class="game-card tap" data-action="game-join" data-type="ttt" data-name="Tic-Tac-Toe" data-premium="0"><div class="game-ic"><svg viewBox="0 0 24 24" width="26"><use href="#icon-gamepad"/></svg></div><div class="g-name">Tic-Tac-Toe</div><div class="g-desc">Classic 3-in-a-row duel.</div></div>
+        <div class="game-card tap" data-action="game-join" data-type="quiz" data-name="Emoji Quiz" data-premium="0"><div class="game-ic"><svg viewBox="0 0 24 24" width="26"><use href="#icon-emoji"/></svg></div><div class="g-name">Emoji Quiz</div><div class="g-desc">Guess the phrase from emojis.</div></div>
+        <div class="game-card tap" data-action="game-join" data-type="quiz" data-name="Word Challenge" data-premium="0"><div class="game-ic"><svg viewBox="0 0 24 24" width="26"><use href="#icon-quiz"/></svg></div><div class="g-name">Word Challenge</div><div class="g-desc">Beat the timer with words.</div></div>
+        <div class="game-card tap" data-action="game-join" data-type="quiz" data-name="Quick Quiz" data-premium="0"><div class="game-ic"><svg viewBox="0 0 24 24" width="26"><use href="#icon-quiz"/></svg></div><div class="g-name">Quick Quiz</div><div class="g-desc">5 fun questions, fast rounds.</div></div>
+        <div class="game-card tap" data-action="game-join" data-type="puzzle" data-name="Mini Puzzles" data-premium="0"><div class="game-ic"><svg viewBox="0 0 24 24" width="26"><use href="#icon-puzzle"/></svg></div><div class="g-name">Mini Puzzles</div><div class="g-desc">Bite-size brain teasers.</div></div>
+      </div>
+      <div class="section-title">Premium games</div>
+      <div class="game-grid">
+        <div class="game-card tap" data-action="game-join" data-type="truth" data-name="Truth &amp; Dare" data-premium="1"><div class="game-ic premium"><svg viewBox="0 0 24 24" width="26"><use href="#icon-sparkles"/></svg></div><div class="g-name">Truth &amp; Dare</div><div class="g-desc">Get to know each other.</div></div>
+        <div class="game-card tap" data-action="game-join" data-type="nhie" data-name="Never Have I Ever" data-premium="1"><div class="game-ic premium"><svg viewBox="0 0 24 24" width="26"><use href="#icon-dice"/></svg></div><div class="g-name">Never Have I Ever</div><div class="g-desc">Reveal fun secrets.</div></div>
+        <div class="game-card tap" data-action="game-join" data-type="wyr" data-name="Would You Rather" data-premium="1"><div class="game-ic premium"><svg viewBox="0 0 24 24" width="26"><use href="#icon-refresh"/></svg></div><div class="g-name">Would You Rather</div><div class="g-desc">Tough choices, big laughs.</div></div>
+        <div class="game-card tap" data-action="game-join" data-type="20q" data-name="Twenty Questions" data-premium="1"><div class="game-ic premium"><svg viewBox="0 0 24 24" width="26"><use href="#icon-quiz"/></svg></div><div class="g-name">Twenty Questions</div><div class="g-desc">Guess what they're thinking.</div></div>
+        <div class="game-card tap" data-action="game-join" data-type="fc" data-name="Friendship Challenges" data-premium="1"><div class="game-ic premium"><svg viewBox="0 0 24 24" width="26"><use href="#icon-handshake"/></svg></div><div class="g-name">Friendship Challenges</div><div class="g-desc">Bond-building dares.</div></div>
+      </div>
+      <div class="placeholder-note">Premium games are shown as previews. No real multiplayer or payments in Phase 1.</div>
+    </section>
+
+    <!-- ---------- 11. INTEGRATED GAME + CHAT ---------- -->
+    <section class="screen no-nav" id="screen-game-chat">
+      <div class="app-bar" style="position:sticky;">
+        <button class="icon-btn ghost" data-action="game-back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title" id="gameTitle" style="font-size:16px;">Tic-Tac-Toe</span><span class="subtitle">with Ananya R.</span></div>
+        <div class="spacer"></div>
+        <span class="tag premium" id="gamePremiumBadge" style="display:none;">Premium</span>
+        <button class="icon-btn ghost" data-action="invite-game" aria-label="Invite a friend"><svg viewBox="0 0 24 24" width="20"><use href="#icon-users"/></svg></button>
+      </div>
+      <div class="pad" style="padding-bottom:4px;">
+        <div class="row between"><span class="chip active" id="tttStatus">Your move</span></div>
+      </div>
+      <div class="scoreboard" id="scoreboard">
+        <div class="sb-cell"><div class="v" id="scoreMe">0</div><div class="l">You</div></div>
+        <div class="sb-cell"><div class="v" id="scoreDraw">0</div><div class="l">Draws</div></div>
+        <div class="sb-cell"><div class="v" id="scoreFriend">0</div><div class="l">Ananya</div></div>
+        <button class="sb-reset" data-action="scoreboard-reset" aria-label="Reset scoreboard">Reset</button>
+      </div>
+      <div id="tttWrap">
+        <div class="ttt" id="tttBoard">
+          <div class="cell" data-action="ttt-cell"></div><div class="cell" data-action="ttt-cell"></div><div class="cell" data-action="ttt-cell"></div>
+          <div class="cell" data-action="ttt-cell"></div><div class="cell" data-action="ttt-cell"></div><div class="cell" data-action="ttt-cell"></div>
+          <div class="cell" data-action="ttt-cell"></div><div class="cell" data-action="ttt-cell"></div><div class="cell" data-action="ttt-cell"></div>
+        </div>
+        <div class="row" style="justify-content:center; gap:10px;">
+          <button class="btn sm btn-ghost" id="tttReset" data-action="rematch">Rematch</button>
+          <button class="btn sm btn-outline" data-action="exit-game">Exit</button>
+        </div>
+      </div>
+      <div id="quizWrap" style="display:none;">
+        <div class="card"><div class="tag free" id="quizQ">Sample question loads here.</div><div class="row" style="gap:10px; margin-top:12px;"><button class="btn sm btn-ghost" data-action="quiz-answer">Option A</button><button class="btn sm btn-outline" data-action="quiz-answer">Option B</button></div></div>
+      </div>
+      <div class="section-title">Chat while you play</div>
+      <div class="chat-scroll" style="max-height:200px; border-top:1px solid var(--border);">
+        <div class="bubble-row them"><div class="avatar xs" style="background:linear-gradient(135deg,#A78BFA,#5B21B6)">AR</div><div class="bubble">Good move! 😄</div></div>
+        <div class="bubble-row me"><div class="bubble">Your turn 😎</div></div>
+      </div>
+      <div class="composer">
+        <button class="icon-btn ghost" data-action="open-emoji"><svg viewBox="0 0 24 24" width="22"><use href="#icon-emoji"/></svg></button>
+        <div class="input-wrap"><input placeholder="Message…" /></div>
+        <button class="send" data-action="send-mock" aria-label="Send"><svg viewBox="0 0 24 24" width="22"><use href="#icon-send"/></svg></button>
+      </div>
+      <div class="placeholder-note">Game + chat run together as one chatcircle experience — not an external app.</div>
+    </section>
+
+    <!-- ---------- 12. DISCOVER ---------- -->
+    <section class="screen" id="screen-discover">
+      <div class="app-bar">
+        <div class="bar-title"><span class="title">Discover</span></div>
+        <div class="spacer"></div>
+        <button class="icon-btn ghost" data-go="screen-requests" title="Requests"><span class="badge" style="position:absolute; top:6px; right:6px;">3</span><svg viewBox="0 0 24 24" width="22"><use href="#icon-user"/></svg></button>
+      </div>
+      <div class="segmented" id="discoverSeg" style="margin:8px 16px;">
+        <button class="active" data-action="discover-tab">People</button><button data-action="discover-tab">Interests</button>
+      </div>
+      <div class="chip-row">
+        <span class="chip active">Near you</span><span class="chip">Music</span><span class="chip">Gaming</span><span class="chip">Study</span><span class="chip">Art</span><span class="chip">Sports</span>
+      </div>
+      <div class="section-title">People you may like</div>
+      <div class="list">
+        <div class="list-item" data-go="screen-profile"><div class="avatar" style="background:linear-gradient(135deg,#FF8A7A,#FF6B6B)">SR</div><div class="li-body"><div class="li-title">Sara R. · 19</div><div class="li-sub">🎧 Music · 2 km away · 12 mutual</div></div><span class="li-trail"><button class="btn tiny btn-outline">Connect</button></span></div>
+        <div class="list-item" data-go="screen-profile"><div class="avatar" style="background:linear-gradient(135deg,#34D399,#0EA5E9)">TN</div><div class="li-body"><div class="li-title">Tanish N. · 21</div><div class="li-sub">🎮 Gaming · 5 km away · 4 mutual</div></div><span class="li-trail"><button class="btn tiny btn-outline">Connect</button></span></div>
+        <div class="list-item" data-go="screen-profile"><div class="avatar" style="background:linear-gradient(135deg,#F6C453,#FF8A7A)">PR</div><div class="li-body"><div class="li-title">Priya R. · 18</div><div class="li-sub">📚 Study · 1 km away · 8 mutual</div></div><span class="li-trail"><button class="btn tiny btn-outline">Connect</button></span></div>
+      </div>
+      <div class="placeholder-note">Discovery is interest &amp; comfort-based. Teens (16–17) only see age-matched, supervised suggestions.</div>
+    </section>
+
+    <!-- ---------- 13. FRIENDSHIP REQUESTS ---------- -->
+    <section class="screen" id="screen-requests">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Requests</span></div>
+      </div>
+      <div class="segmented" style="margin:8px 16px;"><button class="active">Incoming</button><button>Sent</button></div>
+      <div class="section-title">Incoming (3)</div>
+      <div class="list">
+        <div class="list-item"><div class="avatar" style="background:linear-gradient(135deg,#A78BFA,#5B21B6)">RO</div><div class="li-body"><div class="li-title">Rohan O. · 20</div><div class="li-sub">Wants to be friends · 6 mutual</div></div><span class="li-trail"><button class="btn tiny btn-primary">Accept</button><button class="btn tiny btn-ghost">Decline</button></span></div>
+        <div class="list-item"><div class="avatar" style="background:linear-gradient(135deg,#34D399,#0EA5E9)">ME</div><div class="li-body"><div class="li-title">Meera E. · 19</div><div class="li-sub">Wants to be friends · 3 mutual</div></div><span class="li-trail"><button class="btn tiny btn-primary">Accept</button><button class="btn tiny btn-ghost">Decline</button></span></div>
+        <div class="list-item"><div class="avatar" style="background:linear-gradient(135deg,#F6C453,#FF8A7A)">AK</div><div class="li-body"><div class="li-title">Ayaan K. · 22</div><div class="li-sub">Wants to be friends · 1 mutual</div></div><span class="li-trail"><button class="btn tiny btn-primary">Accept</button><button class="btn tiny btn-ghost">Decline</button></span></div>
+      </div>
+      <div class="placeholder-note">All requests pass moderation filters. You can block or report from any profile.</div>
+    </section>
+
+    <!-- ---------- 14. GROUPS LIST ---------- -->
+    <section class="screen" id="screen-groups">
+      <div class="app-bar">
+        <div class="bar-title"><span class="title">Groups</span></div>
+        <div class="spacer"></div>
+        <button class="icon-btn ghost"><svg viewBox="0 0 24 24" width="22"><use href="#icon-search"/></svg></button>
+      </div>
+      <div class="chip-row">
+        <span class="chip active">Your groups</span><span class="chip">Study</span><span class="chip">Gaming</span><span class="chip">Music</span><span class="chip">Wellness</span>
+      </div>
+      <div class="list">
+        <div class="list-item" data-go="screen-group-detail"><div class="avatar" style="background:linear-gradient(135deg,#A78BFA,#5B21B6)">📚</div><div class="li-body"><div class="li-title">Night Owls Study</div><div class="li-sub">1.2k members · 14 online · 🔥 active</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-group-detail"><div class="avatar" style="background:linear-gradient(135deg,#34D399,#0EA5E9)">🎮</div><div class="li-body"><div class="li-title">Casual Gamers Hub</div><div class="li-sub">8.4k members · 62 online</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-group-detail"><div class="avatar" style="background:linear-gradient(135deg,#FF8A7A,#FF6B6B)">🎧</div><div class="li-body"><div class="li-title">Lo-fi &amp; Chill</div><div class="li-sub">3.1k members · 9 online</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-group-detail"><div class="avatar" style="background:linear-gradient(135deg,#F6C453,#FF8A7A)">🌱</div><div class="li-body"><div class="li-title">Mindful Mornings</div><div class="li-sub">2.0k members · 5 online</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+      </div>
+      <button class="fab" data-go="screen-group-detail" title="New group"><svg viewBox="0 0 24 24" width="24"><use href="#icon-plus"/></svg></button>
+      <div class="placeholder-note">Groups are text-first communities with moderation. Teens join supervised, age-appropriate groups only.</div>
+    </section>
+
+    <!-- ---------- 15. GROUP DETAILS ---------- -->
+    <section class="screen no-nav" id="screen-group-detail">
+      <div style="height:150px; background:linear-gradient(135deg,#6D28D9,#A78BFA); display:flex; align-items:flex-end; padding:14px;">
+        <button class="icon-btn ghost" data-back style="position:absolute; top:54px; left:12px; background:rgba(0,0,0,.25); color:#fff;"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div style="color:#fff;"><div class="h1">Night Owls Study</div><div class="small" style="opacity:.9;">📚 Study · 1.2k members</div></div>
+      </div>
+      <div class="pad">
+        <p class="body">A cozy late-night study space. Share goals, quiz each other, and keep each other accountable — no pressure, just vibes. 🌙</p>
+        <div class="row between" style="margin:14px 0;">
+          <div class="stat" style="flex:1; margin-right:10px;"><div class="v">1,204</div><div class="l">Members</div></div>
+          <div class="stat" style="flex:1;"><div class="v">14</div><div class="l">Online now</div></div>
+        </div>
+        <div class="section-title" style="margin-left:0;">Rules</div>
+        <ul class="list">
+          <li class="list-item" style="border:none; padding-left:0;">• Be kind and respectful</li>
+          <li class="list-item" style="border:none; padding-left:0;">• Text-only — no image or file sharing</li>
+          <li class="list-item" style="border:none; padding-left:0;">• Keep it study-positive</li>
+        </ul>
+        <div class="section-title" style="margin-left:0;">Members</div>
+        <div class="row wrap" style="gap:10px;">
+          <div class="avatar sm" style="background:linear-gradient(135deg,#FF8A7A,#FF6B6B)">MR</div>
+          <div class="avatar sm" style="background:linear-gradient(135deg,#34D399,#0EA5E9)">KS</div>
+          <div class="avatar sm" style="background:linear-gradient(135deg,#F6C453,#FF8A7A)">IN</div>
+          <div class="avatar sm" style="background:linear-gradient(135deg,#A78BFA,#5B21B6)">AR</div>
+          <div class="avatar sm" style="background:var(--surface-3); color:var(--text-2);">+1.2k</div>
+        </div>
+      </div>
+      <div class="pad"><button class="btn btn-primary">Join Group</button><button class="btn btn-ghost" style="margin-top:10px;">Preview as guest</button></div>
+    </section>
+
+    <!-- ---------- 16. THOUGHTS CORNER ---------- -->
+    <section class="screen" id="screen-thoughts">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Thoughts Corner</span></div>
+        <div class="spacer"></div><span class="tag">Text only</span>
+      </div>
+      <div class="pad" style="padding-bottom:4px;">
+        <div class="card flat" style="border:1px solid var(--border);">
+          <div class="row"><div class="avatar sm">YU</div><input class="input" style="height:42px; background:var(--surface);" placeholder="Share a thought…" /></div>
+          <div class="row between" style="margin-top:8px;"><span class="tiny muted">No photos · text &amp; emoji only</span><button class="btn tiny btn-primary">Post</button></div>
+        </div>
+      </div>
+      <div class="list">
+        <div class="list-item" style="flex-direction:column; align-items:stretch; gap:8px;">
+          <div class="row"><div class="avatar sm" style="background:linear-gradient(135deg,#A78BFA,#5B21B6)">AR</div><div><div class="li-title" style="font-size:14px;">Ananya R.</div><div class="tiny muted">2h ago</div></div></div>
+          <p class="body" style="margin:0;">Finished my exams today and I'm so relieved 😮‍💨 grateful for this little corner of calm.</p>
+          <div class="row" style="gap:18px; color:var(--text-3);"><span>💜 24</span><span>💬 5</span><span>↪ 2</span></div>
+        </div>
+        <div class="list-item" style="flex-direction:column; align-items:stretch; gap:8px;">
+          <div class="row"><div class="avatar sm" style="background:linear-gradient(135deg,#34D399,#0EA5E9)">KS</div><div><div class="li-title" style="font-size:14px;">Kabir S.</div><div class="tiny muted">5h ago</div></div></div>
+          <p class="body" style="margin:0;">Small win: woke up early and went for a run 🌅 sometimes the little things matter most.</p>
+          <div class="row" style="gap:18px; color:var(--text-3);"><span>💜 41</span><span>💬 8</span><span>↪ 3</span></div>
+        </div>
+      </div>
+      <div class="placeholder-note">Sample posts are placeholder content. Posts are text-only and moderated for safety.</div>
+    </section>
+
+    <!-- ---------- 17. WELLNESS CORNER ---------- -->
+    <section class="screen" id="screen-wellness">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Wellness Corner</span></div>
+      </div>
+      <div class="pad">
+        <div class="card" style="background:linear-gradient(135deg,#E0F2FE,var(--surface));">
+          <div class="row between"><div class="tag coral">Mood check-in</div><svg viewBox="0 0 24 24" width="24" style="color:var(--accent)"><use href="#icon-heart"/></svg></div>
+          <div class="h2" style="margin:10px 0 4px;">How are you feeling?</div>
+          <div class="row" style="gap:10px; margin-top:8px;">
+            <button class="chip mood-chip">😊 Great</button><button class="chip mood-chip active">🙂 Okay</button><button class="chip mood-chip">😟 Low</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <div class="row between"><div class="h2">1-minute breathing</div><svg viewBox="0 0 24 24" width="24" style="color:var(--primary)"><use href="#icon-sparkles"/></svg></div>
+          <p class="small text-2" style="margin:8px 0;">Follow the circle. Breathe in as it grows, out as it shrinks.</p>
+          <div style="display:flex; justify-content:center; padding:14px;"><div style="width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,var(--lavender),var(--deep-purple));animation:breathe 6s ease-in-out infinite;"></div></div>
+          <button class="btn btn-ghost">Start session</button>
+        </div>
+        <div class="section-title">Resources</div>
+        <div class="list">
+          <div class="list-item"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-shield"/></svg></div><div class="li-body"><div class="li-title">Safety Center</div><div class="li-sub">Blocks, reports, and controls</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="list-item"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-info"/></svg></div><div class="li-body"><div class="li-title">Talk to someone</div><div class="li-sub">Trusted support lines (IN)</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        </div>
+      </div>
+      <style>@keyframes breathe{0%,100%{transform:scale(.7);opacity:.7}50%{transform:scale(1.05);opacity:1}}</style>
+    </section>
+
+    <!-- ---------- 18. USER PROFILE ---------- -->
+    <section class="screen" id="screen-profile">
+      <div class="app-bar">
+        <div class="bar-title"><span class="title">Profile</span></div>
+        <div class="spacer"></div>
+        <button class="icon-btn ghost" data-go="screen-settings"><svg viewBox="0 0 24 24" width="22"><use href="#icon-settings"/></svg></button>
+      </div>
+      <div class="pad" style="text-align:center;">
+        <div class="avatar lg" style="margin:6px auto 10px; background:linear-gradient(135deg,#A78BFA,#5B21B6)">YU</div>
+        <div class="h1" data-p2="username">@vibe_explorer</div>
+        <div class="small text-2" data-p2="display">Add a display name</div>
+        <div class="row wrap" data-p2="tags" style="justify-content:center; gap:8px; margin-top:10px;"></div>
+        <p class="small text-2" style="margin-top:12px;">Finding my people, one vibe at a time ✨</p>
+      </div>
+      <div class="stat-grid" style="padding:0 16px;">
+        <div class="stat"><div class="v">48</div><div class="l">Friends</div></div>
+        <div class="stat"><div class="v">12</div><div class="l">Groups</div></div>
+        <div class="stat"><div class="v">230</div><div class="l">Vibes shared</div></div>
+        <div class="stat"><div class="v">Lvl 7</div><div class="l">Trust score</div></div>
+      </div>
+      <div class="section-title">Account</div>
+      <div class="list">
+        <div class="list-item" data-go="screen-settings"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-settings"/></svg></div><div class="li-body"><div class="li-title">Settings</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-subscription"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-crown"/></svg></div><div class="li-body"><div class="li-title">Subscription</div><div class="li-sub">Free plan</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-privacy"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-shield"/></svg></div><div class="li-body"><div class="li-title">Privacy &amp; Safety</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="p2-edit"><div class="li-body"><div class="li-title">Edit profile</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="p2-account"><div class="li-body"><div class="li-title">Account &amp; security</div><div class="li-sub">Username, sessions, deletion</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-action="profile-admin"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-chart"/></svg></div><div class="li-body"><div class="li-title">Admin dashboard preview</div><div class="li-sub">Demo for reviewers only</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+      </div>
+      <div class="placeholder-note">This is your own profile. Tapping a friend opens their (read-only) public profile with the same layout.</div>
+    </section>
+
+    <!-- ---------- 19. SETTINGS ---------- -->
+    <section class="screen" id="screen-settings">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Settings</span></div>
+      </div>
+      <div class="section-title">Preferences</div>
+      <div class="list">
+        <div class="list-item" data-go="screen-language"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-globe"/></svg></div><div class="li-body"><div class="li-title">Language</div><div class="li-sub">App &amp; translation</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-translation"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-translate"/></svg></div><div class="li-body"><div class="li-title">Translation</div><div class="li-sub">Auto-translate chats</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-theme"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-moon"/></svg></div><div class="li-body"><div class="li-title">Theme</div><div class="li-sub">Light / Dark / System</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-notifications"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-bell"/></svg></div><div class="li-body"><div class="li-title">Notifications</div><div class="li-sub">Reminders &amp; quiet hours</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+      </div>
+      <div class="section-title">Account &amp; Safety</div>
+      <div class="list">
+        <div class="list-item" data-go="screen-privacy"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-lock"/></svg></div><div class="li-body"><div class="li-title">Privacy &amp; Safety</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-subscription"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-crown"/></svg></div><div class="li-body"><div class="li-title">Subscription Plans</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-help"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-info"/></svg></div><div class="li-body"><div class="li-title">Help &amp; Support</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+      </div>
+      <div class="placeholder-note">Settings screens are interactive previews. Changes are mocked and not persisted in Phase 1.</div>
+    </section>
+
+    <!-- ---------- 20. LANGUAGE SETTINGS ---------- -->
+    <section class="screen" id="screen-language">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Language</span></div>
+      </div>
+      <div class="pad" style="padding-bottom:0;">
+        <div class="search"><svg viewBox="0 0 24 24" width="18"><use href="#icon-search"/></svg><input placeholder="Search languages" /></div>
+        <div class="segmented" style="margin:12px 0 4px;"><button class="active">App language</button><button>Chat translation</button></div>
+      </div>
+      <div class="section-title">Indian languages (22 scheduled)</div>
+      <div class="list lang-list">
+        <div class="list-item sel" data-action="lang-select" data-name="Hindi"><div class="li-body"><div class="li-title">हिन्दी <span class="en" style="font-weight:400;color:var(--text-3)">Hindi</span></div></div><svg viewBox="0 0 24 24" width="18" style="color:var(--primary)"><use href="#icon-check"/></svg></div>
+        <div class="list-item" data-action="lang-select" data-name="English"><div class="li-body"><div class="li-title">English</div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Bengali"><div class="li-body"><div class="li-title">বাংলা <span class="en" style="font-weight:400;color:var(--text-3)">Bengali</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Marathi"><div class="li-body"><div class="li-title">मराठी <span class="en" style="font-weight:400;color:var(--text-3)">Marathi</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Tamil"><div class="li-body"><div class="li-title">தமிழ் <span class="en" style="font-weight:400;color:var(--text-3)">Tamil</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Telugu"><div class="li-body"><div class="li-title">తెలుగు <span class="en" style="font-weight:400;color:var(--text-3)">Telugu</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Gujarati"><div class="li-body"><div class="li-title">ગુજરાતી <span class="en" style="font-weight:400;color:var(--text-3)">Gujarati</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Kannada"><div class="li-body"><div class="li-title">ಕನ್ನಡ <span class="en" style="font-weight:400;color:var(--text-3)">Kannada</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Malayalam"><div class="li-body"><div class="li-title">മലയാളം <span class="en" style="font-weight:400;color:var(--text-3)">Malayalam</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Punjabi"><div class="li-body"><div class="li-title">ਪੰਜਾਬੀ <span class="en" style="font-weight:400;color:var(--text-3)">Punjabi</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Urdu"><div class="li-body"><div class="li-title">اردو <span class="en" style="font-weight:400;color:var(--text-3)">Urdu</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Odia"><div class="li-body"><div class="li-title">ଓଡ଼ିଆ <span class="en" style="font-weight:400;color:var(--text-3)">Odia</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Assamese"><div class="li-body"><div class="li-title">অসমীয়া <span class="en" style="font-weight:400;color:var(--text-3)">Assamese</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Other Indian"><div class="li-body"><div class="li-title">+ 9 more Indian languages</div><div class="li-sub">Konkani, Sanskrit, Sindhi, Kashmiri, Nepali, Manipuri, Bodo, Dogri, Maithili, Santali</div></div></div>
+      </div>
+      <div class="section-title">International</div>
+      <div class="list lang-list">
+        <div class="list-item" data-action="lang-select" data-name="Spanish"><div class="li-body"><div class="li-title">Español <span class="en" style="font-weight:400;color:var(--text-3)">Spanish</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="Arabic"><div class="li-body"><div class="li-title">العربية <span class="en" style="font-weight:400;color:var(--text-3)">Arabic</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="French"><div class="li-body"><div class="li-title">Français <span class="en" style="font-weight:400;color:var(--text-3)">French</span></div></div></div>
+        <div class="list-item" data-action="lang-select" data-name="More"><div class="li-body"><div class="li-title">+ More international languages</div></div></div>
+      </div>
+      <div class="placeholder-note">Architecture supports adding languages later via a locale file — no code changes required.</div>
+    </section>
+
+    <!-- ---------- 21. TRANSLATION SETTINGS ---------- -->
+    <section class="screen" id="screen-translation">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Translation</span></div>
+      </div>
+      <div class="pad">
+        <div class="card">
+          <div class="row between"><div><div class="li-title" style="font-weight:700;">Auto-translate messages</div><div class="tiny text-2">Show incoming chats in your language</div></div><label class="switch"><input type="checkbox" checked /><span class="track"></span><span class="thumb"></span></label></div>
+          <div class="divider"></div>
+          <div class="field" style="margin:0;"><label>Chat translation language</label>
+            <div class="search" style="background:var(--surface);"><svg viewBox="0 0 24 24" width="18"><use href="#icon-translate"/></svg><span>Hindi (हिन्दी)</span></div>
+          </div>
+        </div>
+        <div class="section-title">Per-chat override</div>
+        <div class="list">
+          <div class="list-item"><div class="li-body"><div class="li-title">Ananya R.</div><div class="li-sub">Translate to: English</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">Kabir S.</div><div class="li-sub">Translate to: Tamil (தமிழ்)</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        </div>
+        <div class="banner"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-translate"/></svg></span><div>Translations are AI-assisted and may be imperfect. Original text stays available.</div></div>
+      </div>
+      <div class="placeholder-note">Translation is a design preview. No live translation engine runs in Phase 1.</div>
+    </section>
+
+    <!-- ---------- 22. THEME SETTINGS ---------- -->
+    <section class="screen" id="screen-theme">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Theme</span></div>
+      </div>
+      <div class="pad">
+        <div class="card tap theme-opt active" data-action="theme-pick" data-theme-value="light" style="display:flex; align-items:center; gap:14px;">
+          <div style="width:46px;height:46px;border-radius:12px;background:#FBFAFE;border:1px solid #E7E2F2;display:flex;align-items:center;justify-content:center;color:#5B21B6;"><svg viewBox="0 0 24 24" width="22"><use href="#icon-sun"/></svg></div>
+          <div class="li-body"><div class="li-title">Light</div><div class="li-sub">Pearl white &amp; lavender</div></div>
+          <span class="theme-check" style="margin-left:auto;"></span>
+        </div>
+        <div class="card tap theme-opt" data-action="theme-pick" data-theme-value="dark" style="display:flex; align-items:center; gap:14px; margin-top:12px;">
+          <div style="width:46px;height:46px;border-radius:12px;background:#0E0E1F;display:flex;align-items:center;justify-content:center;color:#A78BFA;"><svg viewBox="0 0 24 24" width="22"><use href="#icon-moon"/></svg></div>
+          <div class="li-body"><div class="li-title">Dark</div><div class="li-sub">Midnight navy &amp; lavender</div></div>
+          <span class="theme-check" style="margin-left:auto;"></span>
+        </div>
+        <div class="card tap theme-opt" data-action="theme-pick" data-theme-value="system" style="display:flex; align-items:center; gap:14px; margin-top:12px;">
+          <div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#FBFAFE 50%,#0E0E1F 50%);display:flex;align-items:center;justify-content:center;color:#5B21B6;"><svg viewBox="0 0 24 24" width="22"><use href="#icon-settings"/></svg></div>
+          <div class="li-body"><div class="li-title">System</div><div class="li-sub">Match Android theme</div></div>
+          <span class="theme-check" style="margin-left:auto;"></span>
+        </div>
+        <p class="small text-2" style="margin-top:14px;">Current: <b id="themeStatusLabel">Light</b>. Tap an option to preview it live. System follows your device's dark-mode setting.</p>
+      </div>
+    </section>
+
+    <!-- ---------- 23. CHAT TIMER & EXTENSION ---------- -->
+    <section class="screen no-nav" id="screen-chat-timer">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Chat Timer</span></div>
+      </div>
+      <div class="pad">
+        <div class="card" style="text-align:center;">
+          <div class="timer-pill" id="chatTimerLabel" style="display:inline-flex; margin-bottom:8px;">--:--</div>
+          <div class="h2">Free chat time</div>
+          <p class="small text-2">Each chat has 15 free minutes. The timer runs on the server, so refreshing or signing in again does not reset it.</p>
+          <p class="tiny muted" id="chatTimerNote"></p>
+        </div>
+        <div class="section-title">Extend chat time</div>
+        <div id="chatPlanList"></div>
+        <div class="placeholder-note">Extensions are shown for reference. Payments are not active yet, so no time can be bought.</div>
+      </div>
+    </section>
+
+    <!-- ---------- 24. SUBSCRIPTION PLANS ---------- -->
+    <section class="screen" id="screen-subscription">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Plans</span></div>
+      </div>
+      <div class="pad">
+        <div class="plan" data-action="select-plan" data-plan="free"><div class="row between"><div class="li-title" style="font-weight:800; font-size:18px;">Free</div></div><div class="price">₹0<small>/forever</small></div><ul class="small text-2" style="padding-left:18px; margin:10px 0 0;"><li>Text chat &amp; emoji</li><li>Free games</li><li>Basic discovery</li></ul><button class="btn tiny btn-outline" style="margin-top:10px;" data-action="select-plan" data-plan="free">Current</button></div>
+        <div class="plan sel best" data-action="select-plan" data-plan="plus"><div class="row between"><div class="li-title" style="font-weight:800; font-size:18px;">chatcircle+</div></div><div class="price">₹99<small>/month</small></div><ul class="small text-2" style="padding-left:18px; margin:10px 0 0;"><li>Everything in Free</li><li>Premium games</li><li>Unlimited translations</li><li>Longer chat timers</li></ul><button class="btn tiny btn-primary" style="margin-top:10px;" data-action="select-plan" data-plan="plus">Choose +</button></div>
+        <div class="plan" data-action="select-plan" data-plan="premium"><div class="row between"><div class="li-title" style="font-weight:800; font-size:18px;">Premium</div></div><div class="price">₹249<small>/month</small></div><ul class="small text-2" style="padding-left:18px; margin:10px 0 0;"><li>Everything in +</li><li>Priority discovery</li><li>Profile boosts</li><li>Early features</li></ul><button class="btn tiny btn-outline" style="margin-top:10px;" data-action="select-plan" data-plan="premium">Choose</button></div>
+        <button class="btn btn-primary" data-action="subscribe" style="margin-top:16px;">Continue to checkout</button>
+        <div class="placeholder-note">No real payments in Phase 1. Checkout is disabled (mock). Plans/pricing are placeholders.</div>
+      </div>
+    </section>
+
+    <!-- ---------- 25. NOTIFICATION PREFERENCES ---------- -->
+    <section class="screen" id="screen-notifications">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Notifications</span></div>
+      </div>
+      <div class="pad">
+        <div class="card">
+          <div class="row between"><div><div class="li-title" style="font-weight:800;">💬 Friendship reminders</div><div class="tiny text-2">"Hey, let's chat!" · "Ready to catch up?"</div></div><label class="switch"><input type="checkbox" checked /><span class="track"></span><span class="thumb"></span></label></div>
+          <div class="divider"></div>
+          <div class="row between"><div><div class="li-title" style="font-weight:800;">🌿 Healthy chat-break</div><div class="tiny text-2">"Time for a chat break!" · "Stretch &amp; relax"</div></div><label class="switch"><input type="checkbox" checked /><span class="track"></span><span class="thumb"></span></label></div>
+        </div>
+        <div class="section-title">Friendship reminders</div>
+        <div class="card">
+          <div class="field" style="margin:0 0 10px;"><label>Custom time</label><div class="search" style="background:var(--surface);"><svg viewBox="0 0 24 24" width="18"><use href="#icon-clock"/></svg><span>18:00</span></div></div>
+          <div class="field" style="margin:0;"><label>Frequency</label><div class="segmented"><button class="active">Daily</button><button>Every 2 days</button><button>Weekly</button></div></div>
+        </div>
+        <div class="section-title">Healthy chat-break</div>
+        <div class="card">
+          <div class="field" style="margin:0 0 10px;"><label>Reminder every</label><div class="segmented"><button class="active">45 min</button><button>60 min</button><button>90 min</button></div></div>
+          <div class="field" style="margin:0;"><label>Notification language</label><div class="search" style="background:var(--surface);"><svg viewBox="0 0 24 24" width="18"><use href="#icon-translate"/></svg><span>Hindi (हिन्दी)</span></div></div>
+        </div>
+        <div class="section-title">Quiet hours</div>
+        <div class="card"><div class="row between"><div><div class="li-title" style="font-weight:700;">Quiet hours</div><div class="tiny text-2">22:00 – 08:00 · no pings</div></div><label class="switch"><input type="checkbox" checked /><span class="track"></span><span class="thumb"></span></label></div></div>
+        <div class="placeholder-note">Reminder copy, times, and languages are configurable. No notifications are actually sent in Phase 1.</div>
+      </div>
+    </section>
+
+    <!-- ---------- 26. PRIVACY & SAFETY ---------- -->
+    <section class="screen" id="screen-privacy">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Privacy &amp; Safety</span></div>
+      </div>
+      <div class="pad">
+        <div class="card">
+          <div class="row between"><div><div class="li-title" style="font-weight:700;">Who can message me</div><div class="tiny text-2">Friends only</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="divider"></div>
+          <div class="row between"><div><div class="li-title" style="font-weight:700;">Online status visibility</div><div class="tiny text-2">Friends · toggle per chat</div></div><label class="switch"><input type="checkbox" checked /><span class="track"></span><span class="thumb"></span></label></div>
+          <div class="divider"></div>
+          <div class="row between"><div><div class="li-title" style="font-weight:700;">Read receipts</div></div><label class="switch"><input type="checkbox" checked /><span class="track"></span><span class="thumb"></span></label></div>
+          <div class="divider"></div>
+          <div class="row between"><div><div class="li-title" style="font-weight:700;">Profile discovery</div><div class="tiny text-2">Age-matched only</div></div><label class="switch"><input type="checkbox" checked /><span class="track"></span><span class="thumb"></span></label></div>
+        </div>
+        <div class="section-title">Age-appropriate controls</div>
+        <div class="card flat" style="border:1px solid var(--border);">
+          <div class="row between"><div class="li-title" style="font-weight:700;">My age group</div><span class="tag">18+</span></div>
+          <p class="tiny text-2" style="margin:8px 0 0;">Teen accounts (16–17) get restricted DMs, no unknown-adult contact, and extra reporting. Adults cannot enter teen spaces.</p>
+        </div>
+        <div class="section-title">Your data</div>
+        <div class="list">
+          <div class="list-item"><div class="li-body"><div class="li-title">Blocked users</div></div><span class="badge">2</span></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">Download my data</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">Delete account</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        </div>
+        <div class="placeholder-note">All toggles are interactive previews. Enforcement logic is defined for later phases.</div>
+      </div>
+    </section>
+
+    <!-- ---------- 27. REPORT & BLOCK ---------- -->
+    <section class="screen no-nav" id="screen-report-block">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Report &amp; Block</span></div>
+      </div>
+      <div class="pad">
+        <div class="banner coral"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-shield"/></svg></span><div>You're reporting <b>Ananya R.</b> (placeholder). Our safety team reviews reports 24/7.</div></div>
+        <div class="section-title">Reason</div>
+        <div class="list">
+          <div class="list-item"><div class="li-body"><div class="li-title">Spam or scam</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">Harassment or hate</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">Inappropriate content</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">Pretending to be someone</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">Underage / age concern</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        </div>
+        <div class="field" style="margin-top:14px;"><label>Optional details</label><input class="input" placeholder="Tell us what happened" /></div>
+        <button class="btn btn-accent" data-action="submit-report">Submit report</button>
+        <button class="btn btn-ghost" data-action="block">Block user</button>
+        <div class="placeholder-note">Report/block are mocked in Phase 1. No data leaves the prototype.</div>
+      </div>
+    </section>
+
+    <!-- ---------- 28. HELP & SUPPORT ---------- -->
+    <section class="screen" id="screen-help">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Help &amp; Support</span></div>
+      </div>
+      <div class="pad">
+        <div class="search"><svg viewBox="0 0 24 24" width="18"><use href="#icon-search"/></svg><input placeholder="Search help articles" /></div>
+        <div class="section-title">Popular topics</div>
+        <div class="list">
+          <div class="list-item"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-shield"/></svg></div><div class="li-body"><div class="li-title">Staying safe on chatcircle</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="list-item"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-lock"/></svg></div><div class="li-body"><div class="li-title">Age assurance explained</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+          <div class="list-item"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--primary)"><svg viewBox="0 0 24 24" width="20"><use href="#icon-translate"/></svg></div><div class="li-body"><div class="li-title">Using translations</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        </div>
+        <div class="section-title">Contact</div>
+        <div class="card">
+          <div class="row between"><div><div class="li-title" style="font-weight:700;">Chat with support</div><div class="tiny text-2">Mon–Sat · 9am–9pm IST</div></div><button class="btn tiny btn-primary">Start</button></div>
+          <div class="divider"></div>
+          <div class="row between"><div><div class="li-title" style="font-weight:700;">Email us</div><div class="tiny text-2">support@chatcircle.app</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        </div>
+        <div class="placeholder-note">Support is a static preview. No tickets are created in Phase 1.</div>
+      </div>
+    </section>
+
+    <!-- ---------- 29. ADMIN DASHBOARD PREVIEW ---------- -->
+    <section class="screen" id="screen-admin">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Admin · Preview</span></div>
+        <div class="spacer"></div><span class="tag coral">Demo</span>
+      </div>
+      <div class="pad">
+        <div class="kpi-row">
+          <div class="kpi p1"><div class="v">84.2k</div><div class="l">Daily active</div></div>
+          <div class="kpi p2"><div class="v">1.3M</div><div class="l">Messages/day</div></div>
+          <div class="kpi p3"><div class="v">92%</div><div class="l">Safety score</div></div>
+        </div>
+        <div class="section-title">Moderation queue</div>
+        <div class="card">
+          <div class="row between" style="margin-bottom:8px;"><span class="li-title" style="font-weight:700;">Open reports</span><span class="badge pri">37</span></div>
+          <div class="progress"><span style="width:68%"></span></div>
+          <div class="tiny text-2" style="margin-top:6px;">68% reviewed within SLA</div>
+        </div>
+        <div class="section-title">New vs returning (7d)</div>
+        <div class="card"><svg viewBox="0 0 100 40" width="100%" height="60" preserveAspectRatio="none"><polyline points="0,30 15,22 30,26 45,14 60,18 75,8 90,12 100,6" fill="none" stroke="#A78BFA" stroke-width="2.5"/><polyline points="0,36 15,34 30,33 45,30 60,31 75,27 90,28 100,24" fill="none" stroke="#FF8A7A" stroke-width="2.5"/></svg>
+          <div class="legend"><span><i style="background:#A78BFA"></i>New</span><span><i style="background:#FF8A7A"></i>Returning</span></div>
+        </div>
+        <div class="section-title">Top languages</div>
+        <div class="list">
+          <div class="list-item"><div class="li-body"><div class="li-title">Hindi</div></div><span class="tiny muted">34%</span></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">English</div></div><span class="tiny muted">28%</span></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">Bengali</div></div><span class="tiny muted">11%</span></div>
+          <div class="list-item"><div class="li-body"><div class="li-title">Tamil</div></div><span class="tiny muted">9%</span></div>
+        </div>
+        <div class="placeholder-note">Admin dashboard is a visual preview with sample analytics. No live data connection in Phase 1.</div>
+      </div>
+    </section>
+
+    <!-- ===================== PHASE 2: AUTH, AGE, USERNAME, PROFILE, PRIVACY ===================== -->
+
+    <!-- P2 · Sign in (email code is live; phone and Google are pending setup) -->
+    <section class="screen no-nav" id="p2-login">
+      <div class="app-bar"><div class="bar-title"><span class="title">Sign in</span></div></div>
+      <div class="pad">
+        <div class="logo-mark" style="margin:6px auto 14px; width:64px; height:64px; border-radius:20px;"><svg viewBox="0 0 24 24" width="34"><use href="#icon-chat"/></svg></div>
+        <h1 class="h1" style="text-align:center;">Welcome to chatcircle</h1>
+        <p class="body" style="text-align:center;">Find Your People. Share Your Vibe.</p>
+        <div class="field" style="margin-top:22px;">
+          <label for="p2Email">Email address</label>
+          <input id="p2Email" class="input" type="email" autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <p class="small" id="p2LoginMsg" style="min-height:18px; color:var(--text-2);"></p>
+        <button class="btn btn-primary" data-p2-action="send-code">Email me a login code</button>
+        <p class="tiny muted" style="text-align:center; margin-top:10px;">An 8-digit code is emailed to you. It expires after 1 hour.</p>
+        <div class="divider"></div>
+        <div class="card flat" style="margin-bottom:10px;"><div class="row between"><div><div class="li-title" style="font-weight:700;">Phone number (OTP)</div><div class="tiny text-2">Needs an SMS provider. Not configured yet.</div></div><span class="tag">Pending</span></div></div>
+        <div class="card flat"><div class="row between"><div><div class="li-title" style="font-weight:700;">Continue with Google</div><div class="tiny text-2">Needs Google OAuth credentials. Not configured yet.</div></div><span class="tag">Pending</span></div></div>
+        <div id="p2TestBox" style="display:none; margin-top:14px;" class="card flat"><div class="tiny text-2" style="margin-bottom:6px;">DEV ONLY – test accounts (disabled in shipped builds)</div><input id="p2TestEmail" class="input" placeholder="test email" /><input id="p2TestPass" class="input" type="password" placeholder="test password" style="margin-top:6px;" /><button class="btn btn-ghost" style="margin-top:8px;" data-p2-action="test-sign-in">Test sign in</button></div>
+        <div class="banner" style="margin:16px 0 0;"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-lock"/></svg></span><div>Your email and phone number are private. They are never shown on your public profile or to other users.</div></div>
+      </div>
+    </section>
+
+    <!-- P2 · Enter the emailed code -->
+    <section class="screen no-nav" id="p2-otp">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Enter your code</span></div>
+      </div>
+      <div class="pad">
+        <p class="body" id="p2OtpSub">We sent an 8-digit code to your email.</p>
+        <div class="field" style="margin-top:18px;">
+          <label for="p2Code">Login code</label>
+          <input id="p2Code" class="input" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="8-digit code" style="letter-spacing:6px; font-size:20px; text-align:center;" />
+        </div>
+        <p class="small" id="p2OtpMsg" style="min-height:36px; color:var(--text-2);"></p>
+        <button class="btn btn-primary" data-p2-action="verify-code">Verify and continue</button>
+        <button class="btn btn-ghost" style="margin-top:10px;" data-p2-action="resend-code" id="p2ResendBtn">Resend code</button>
+        <p class="tiny muted" style="text-align:center; margin-top:12px;">Codes can be requested a limited number of times. Wait a few minutes between requests.</p>
+      </div>
+    </section>
+
+    <!-- P2 · Age gate (16+ policy) -->
+    <section class="screen no-nav" id="p2-age">
+      <div class="app-bar">
+        <div class="bar-title"><span class="title">Confirm your age</span><span class="subtitle">Step 1 of 5</span></div>
+      </div>
+      <div class="pad">
+        <div class="banner"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-shield"/></svg></span><div>chatcircle is for people aged 16 and over. We check your date of birth once, keep only your age group (16–17 or 18+), and never show or store your date of birth.</div></div>
+        <div class="field" style="margin-top:18px;"><label>Date of birth</label>
+          <div class="row" style="gap:8px;">
+            <input id="p2Day" class="input" inputmode="numeric" maxlength="2" placeholder="DD" style="text-align:center;" />
+            <input id="p2Month" class="input" inputmode="numeric" maxlength="2" placeholder="MM" style="text-align:center;" />
+            <input id="p2Year" class="input" inputmode="numeric" maxlength="4" placeholder="YYYY" style="text-align:center;" />
+          </div>
+        </div>
+        <p class="small" id="p2AgeMsg" style="min-height:36px; color:var(--accent);"></p>
+        <div class="card flat" style="margin-top:6px;">
+          <div class="li-title" style="font-weight:700;">Extra protections for ages 16–17</div>
+          <ul class="small text-2" style="padding-left:18px; margin:8px 0 0; line-height:1.6;">
+            <li>No adult content, sexual content or adult games</li>
+            <li>Not discoverable by username</li>
+            <li>Messages only from friends (not from everyone)</li>
+            <li>Online status and activity hidden</li>
+            <li>Can only connect with people in the same age group</li>
+          </ul>
+        </div>
+        <p class="tiny muted" style="margin-top:12px;">Your age group can't be changed after it's recorded. Support for corrections is pending setup.</p>
+      </div>
+      <div class="pad"><button class="btn btn-primary" data-p2-action="submit-age">Continue</button></div>
+    </section>
+
+    <!-- P2 · Username: create (step 2) or change (settings) -->
+    <section class="screen no-nav" id="p2-username">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title" id="p2UserTitle">Choose your username</span><span class="subtitle" id="p2UserSub">Step 2 of 5</span></div>
+      </div>
+      <div class="pad">
+        <p class="body">This is how people see you. Your username is public. Your real name, email and phone number are never shown.</p>
+        <div class="field" style="margin-top:14px;"><label for="p2Username">Username</label>
+          <div class="search" style="height:52px;"><span style="font-weight:700; color:var(--text-2);">@</span><input id="p2Username" autocomplete="off" maxlength="20" placeholder="happy_soul" style="font-size:15px;" /></div>
+        </div>
+        <p class="small" id="p2UserStatus" style="min-height:20px;"></p>
+        <div class="section-title" style="margin-left:0;">Ideas</div>
+        <div class="row wrap" style="gap:8px;">
+          <button class="chip" data-p2-action="suggest-username">@happy_soul</button>
+          <button class="chip" data-p2-action="suggest-username">@chatlover21</button>
+          <button class="chip" data-p2-action="suggest-username">@smile_world</button>
+          <button class="chip" data-p2-action="suggest-username">@friendly_raj</button>
+        </div>
+        <div class="card flat" style="margin-top:16px;">
+          <div class="li-title" style="font-weight:700;">Username rules</div>
+          <ul class="small text-2" style="padding-left:18px; margin:8px 0 0; line-height:1.6;">
+            <li>3–20 characters: letters a–z, numbers and underscore</li>
+            <li>No spaces, no symbols, can't start or end with underscore</li>
+            <li>Can't imitate ChatCircle or staff, e.g. "admin" or "support"</li>
+            <li>Can be changed once every 30 days</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pad"><button class="btn btn-primary" id="p2UserBtn" data-p2-action="username-continue">Check and continue</button></div>
+    </section>
+
+    <!-- P2 · Profile details (step 3) -->
+    <section class="screen no-nav" id="p2-details">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Your profile</span><span class="subtitle">Step 3 of 5</span></div>
+      </div>
+      <div class="pad">
+        <div class="row" style="gap:14px; margin-bottom:6px;">
+          <div class="avatar lg" data-p2="avatar" style="width:64px;height:64px;font-size:22px;">@</div>
+          <div class="small text-2">Your avatar is a built-in design made from your username. Photo uploads are not available.</div>
+        </div>
+        <div class="field" style="margin-top:14px;"><label for="p2Display">Display name (optional)</label><input id="p2Display" class="input" maxlength="40" placeholder="How should people call you?" /></div>
+        <div class="field"><label for="p2Bio">Short bio (optional)</label><textarea id="p2Bio" class="input" maxlength="160" rows="3" style="height:auto; padding:12px 16px; resize:none;" placeholder="A line about your vibe"></textarea><div class="tiny muted" style="text-align:right;"><span id="p2BioCount">0</span>/160</div></div>
+        <div class="field"><label for="p2Lang">Preferred app language</label>
+          <select id="p2Lang" class="input">
+            <option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="bn">বাংলা (Bengali)</option><option value="mr">मराठी (Marathi)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option><option value="ur">اردو (Urdu)</option><option value="or">ଓଡ଼ିଆ (Odia)</option><option value="as">অসমীয়া (Assamese)</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option>
+          </select>
+        </div>
+      </div>
+      <div class="pad"><button class="btn btn-primary" data-p2-action="details-continue">Next: interests</button></div>
+    </section>
+
+    <!-- P2 · Interests & hobbies (step 4) -->
+    <section class="screen no-nav" id="p2-interests">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Interests &amp; hobbies</span><span class="subtitle">Step 4 of 5 · optional</span></div>
+      </div>
+      <div class="pad">
+        <div class="h2" style="margin-bottom:4px;">Interests <span class="tiny muted" id="p2IntCount">0/15</span></div>
+        <div class="row wrap" id="p2InterestChips" style="gap:8px;"></div>
+        <div class="h2" style="margin:20px 0 4px;">Hobbies <span class="tiny muted" id="p2HobCount">0/15</span></div>
+        <div class="row wrap" id="p2HobbyChips" style="gap:8px;"></div>
+      </div>
+      <div class="pad"><button class="btn btn-primary" data-p2-action="interests-continue">Next: privacy</button></div>
+    </section>
+
+    <!-- P2 · Privacy settings (step 5 in setup, or from settings) -->
+    <section class="screen" id="p2-privacy">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Privacy settings</span><span class="subtitle" id="p2PrivSub">Step 5 of 5</span></div>
+      </div>
+      <div class="pad">
+        <div class="banner" id="p2PrivMinorNote" style="display:none;"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-shield"/></svg></span><div>Ages 16–17: some settings are locked to protect you. Defaults are the safest choice.</div></div>
+        <div class="section-title" style="margin-left:0;">Who can message me?</div>
+        <div class="field" style="margin-bottom:6px;"><select id="p2WhoMsg" class="input">
+          <option value="friends">Friends only (default)</option><option value="nobody">Nobody</option><option value="everyone">Everyone (adults only)</option>
+        </select></div>
+        <div class="section-title" style="margin-left:0;">Discovery and requests</div>
+        <div class="card">
+          <div class="row between"><div style="padding-right:12px;"><div class="li-title" style="font-weight:700;">Who can discover my username</div><div class="tiny text-2">Off = only people who already know your username</div></div><label class="switch"><input type="checkbox" id="p2Discover" /><span class="track"></span><span class="thumb"></span></label></div>
+          <div class="divider"></div>
+          <div class="row between"><div style="padding-right:12px;"><div class="li-title" style="font-weight:700;">Allow new friend requests</div><div class="tiny text-2">Off = nobody can send you a request</div></div><label class="switch"><input type="checkbox" id="p2Requests" /><span class="track"></span><span class="thumb"></span></label></div>
+        </div>
+        <div class="section-title" style="margin-left:0;">What others can see</div>
+        <div class="card">
+          <div class="row between"><div style="padding-right:12px;"><div class="li-title" style="font-weight:700;">Online status</div><div class="tiny text-2">Shown to friends when on</div></div><label class="switch"><input type="checkbox" id="p2Online" /><span class="track"></span><span class="thumb"></span></label></div>
+          <div class="divider"></div>
+          <div class="row between"><div style="padding-right:12px;"><div class="li-title" style="font-weight:700;">Activity</div><div class="tiny text-2">Recent activity such as games played</div></div><label class="switch"><input type="checkbox" id="p2Activity" /><span class="track"></span><span class="thumb"></span></label></div>
+        </div>
+        <div class="card flat" style="margin-top:14px;"><div class="tiny text-2">Never public: your email, phone number, date of birth, age group and password. Reports and blocks stay private to you and our safety team.</div></div>
+        <div class="row" style="justify-content:space-between; margin-top:12px;"><button class="btn tiny btn-ghost" data-go="p2-blocked">Blocked accounts</button></div>
+      </div>
+      <div class="pad"><button class="btn btn-primary" id="p2PrivBtn" data-p2-action="finish-setup">Finish setup</button></div>
+    </section>
+
+    <!-- P2 · Public profile (own preview, or saved view) -->
+    <section class="screen" id="p2-public">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Public profile</span><span class="subtitle" id="p2PubSub">As others see it</span></div>
+      </div>
+      <div class="banner coral" id="p2PubBanner" style="display:none;"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-info"/></svg></span><div>Preview: these changes are not saved yet.</div></div>
+      <div class="pad" style="text-align:center;">
+        <div class="avatar lg" id="p2PubAvatar" style="margin:6px auto 10px;">@</div>
+        <div class="h1" id="p2PubUser">@username</div>
+        <div class="small text-2" id="p2PubName"></div>
+        <div class="tiny muted" id="p2PubJoined" style="margin-top:4px;"></div>
+        <p class="body" id="p2PubBio" style="margin-top:12px;"></p>
+      </div>
+      <div class="section-title">Interests</div>
+      <div class="pad" style="padding-top:0;"><div class="row wrap" id="p2PubInterests" style="gap:8px;"></div></div>
+      <div class="section-title">Hobbies</div>
+      <div class="pad" style="padding-top:0;"><div class="row wrap" id="p2PubHobbies" style="gap:8px;"></div></div>
+      <div class="pad"><div class="placeholder-note" style="margin:0;">Phone number, email, date of birth and age group are never shown here.</div></div>
+      <div class="pad" id="p2PubActions"></div>
+    </section>
+
+    <!-- P2 · Edit profile -->
+    <section class="screen" id="p2-edit">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Edit profile</span></div>
+      </div>
+      <div class="pad">
+        <div class="card flat row" style="gap:12px;"><div class="li-body"><div class="tiny muted">Username</div><div class="li-title" id="p2EditUser">@</div></div><button class="btn tiny btn-outline" data-p2-action="go-change-username">Change</button></div>
+        <div class="field" style="margin-top:14px;"><label for="p2EditDisplay">Display name</label><input id="p2EditDisplay" class="input" maxlength="40" /></div>
+        <div class="field"><label for="p2EditBio">Short bio</label><textarea id="p2EditBio" class="input" maxlength="160" rows="3" style="height:auto; padding:12px 16px; resize:none;"></textarea></div>
+        <div class="field"><label for="p2EditLang">Preferred app language</label><select id="p2EditLang" class="input"></select></div>
+        <div class="h2" style="margin:8px 0 4px;">Interests</div>
+        <div class="row wrap" id="p2EditInterests" style="gap:8px;"></div>
+        <div class="h2" style="margin:18px 0 4px;">Hobbies</div>
+        <div class="row wrap" id="p2EditHobbies" style="gap:8px;"></div>
+      </div>
+      <div class="pad" style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn btn-ghost" data-p2-action="edit-preview">Preview public profile</button>
+        <button class="btn btn-primary" data-p2-action="save-profile">Save changes</button>
+      </div>
+    </section>
+
+    <!-- P2 · Account settings -->
+    <section class="screen" id="p2-account">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Account</span></div>
+      </div>
+      <div class="pad">
+        <div class="card flat row" style="gap:12px;"><div class="avatar" data-p2="avatar2">@</div><div class="li-body"><div class="li-title" data-p2="username">@</div><div class="tiny text-2">Your email and phone are private</div></div></div>
+      </div>
+      <div class="section-title">Profile</div>
+      <div class="list">
+        <div class="list-item" data-go="p2-edit"><div class="li-body"><div class="li-title">Edit profile</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-p2-action="go-change-username"><div class="li-body"><div class="li-title">Change username</div><div class="li-sub">Once every 30 days</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-p2-action="open-public"><div class="li-body"><div class="li-title">View my public profile</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+      </div>
+      <div class="section-title">Privacy &amp; safety</div>
+      <div class="list">
+        <div class="list-item" data-go="p2-privacy"><div class="li-body"><div class="li-title">Privacy settings</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="p2-blocked"><div class="li-body"><div class="li-title">Blocked accounts</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="p2-report"><div class="li-body"><div class="li-title">Report a user</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+        <div class="list-item" data-go="screen-help"><div class="li-body"><div class="li-title">Help &amp; support</div></div><svg viewBox="0 0 24 24" width="18"><use href="#icon-chevron"/></svg></div>
+      </div>
+      <div class="section-title">Sessions</div>
+      <div class="pad" style="padding-top:0;">
+        <div class="card flat"><div class="li-title" style="font-weight:700;">This device</div><div class="tiny text-2">You are signed in on this device. Session details such as IP addresses are not shown.</div></div>
+        <button class="btn btn-ghost" style="margin-top:10px;" data-p2-action="signout-others">Sign out all other devices</button>
+      </div>
+      <div class="section-title">Danger zone</div>
+      <div class="pad" style="padding-top:0; display:flex; flex-direction:column; gap:10px;">
+        <button class="btn btn-outline" data-p2-action="open-logout">Log out</button>
+        <button class="btn btn-accent" data-go="p2-delete">Request account deletion</button>
+      </div>
+    </section>
+
+    <!-- P2 · Blocked accounts -->
+    <section class="screen" id="p2-blocked">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Blocked accounts</span></div>
+      </div>
+      <div class="pad">
+        <p class="small text-2">Blocked people can't message you, send you requests, or see your public profile. They aren't told that you blocked them.</p>
+        <div class="field" style="margin-top:12px;"><label for="p2BlockInput">Block a user by username</label>
+          <div class="row" style="gap:8px;"><div class="search" style="flex:1; height:52px;"><span style="font-weight:700; color:var(--text-2);">@</span><input id="p2BlockInput" autocomplete="off" maxlength="20" placeholder="username" /></div>
+          <button class="btn sm btn-accent" data-p2-action="block-user">Block</button></div>
+        </div>
+        <p class="small" id="p2BlockMsg" style="min-height:18px; color:var(--text-2);"></p>
+      </div>
+      <div class="section-title">Your blocked list</div>
+      <div class="list" id="p2BlockedList"></div>
+    </section>
+
+    <!-- P2 · Report user -->
+    <section class="screen" id="p2-report">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Report a user</span></div>
+      </div>
+      <div class="pad" id="p2ReportForm">
+        <div class="banner coral"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-shield"/></svg></span><div>Reports are private. The person you report is not told who reported them.</div></div>
+        <div class="field" style="margin-top:14px;"><label for="p2ReportUser">Username to report</label>
+          <div class="search" style="height:52px;"><span style="font-weight:700; color:var(--text-2);">@</span><input id="p2ReportUser" autocomplete="off" maxlength="20" placeholder="username" /></div>
+        </div>
+        <div class="section-title" style="margin-left:0;">Reason</div>
+        <div class="list" id="p2ReportCats" style="margin:0 -16px;"></div>
+        <div class="field" style="margin-top:14px;"><label for="p2ReportDetails">Details (optional, max 500)</label><textarea id="p2ReportDetails" class="input" maxlength="500" rows="4" style="height:auto; padding:12px 16px; resize:none;"></textarea></div>
+        <div class="card" style="margin-bottom:14px;"><div class="row between"><div style="padding-right:12px;"><div class="li-title" style="font-weight:700;">Also block this user</div><div class="tiny text-2">Stops contact from them straight away</div></div><label class="switch"><input type="checkbox" id="p2ReportBlock" checked /><span class="track"></span><span class="thumb"></span></label></div></div>
+        <p class="small" id="p2ReportMsg" style="min-height:18px; color:var(--accent);"></p>
+        <button class="btn btn-accent" data-p2-action="report-submit">Submit report</button>
+      </div>
+      <div class="pad" id="p2ReportDone" style="display:none;">
+        <div class="card" style="text-align:center;">
+          <div class="h2">Report received</div>
+          <p class="body" style="margin-top:8px;">Thank you for keeping chatcircle safe. Your report has been stored. It has not been reviewed yet: the moderation review workflow is not active in this build, so no outcome is promised.</p>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:14px;" data-go="p2-account">Back to account</button>
+      </div>
+    </section>
+
+    <!-- P2 · Account deletion request -->
+    <section class="screen" id="p2-delete">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Delete account</span></div>
+      </div>
+      <div class="pad">
+        <div class="card">
+          <div class="li-title" style="font-weight:800;">What happens if you continue</div>
+          <ul class="small text-2" style="padding-left:18px; margin:8px 0 0; line-height:1.6;">
+            <li>Your deletion is recorded and scheduled for 30 days from now.</li>
+            <li>Your profile, interests, privacy settings and block list are to be removed.</li>
+            <li>Your email login and age group record are to be removed.</li>
+            <li>Safety reports you submitted may be kept for safety and legal reasons.</li>
+            <li>Automatic deletion is <b>not built yet</b> (pending). Your data stays until that job exists.</li>
+          </ul>
+        </div>
+        <div class="field" style="margin-top:16px;"><label for="p2DeleteConfirm">Type DELETE to confirm</label><input id="p2DeleteConfirm" class="input" autocomplete="off" placeholder="DELETE" /></div>
+        <p class="small" id="p2DeleteMsg" style="min-height:36px; color:var(--text-2);"></p>
+        <button class="btn btn-accent" id="p2DeleteBtn" data-p2-action="delete-request" disabled>Request account deletion</button>
+      </div>
+    </section>
+
+
+    <!-- P2 · Phone number sign-in (pending: SMS provider not configured) -->
+    <section class="screen no-nav" id="p2-phone">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Phone sign-in</span></div>
+      </div>
+      <div class="pad" style="text-align:center;">
+        <div class="logo-mark" style="margin:20px auto 14px; width:64px; height:64px; border-radius:20px;"><svg viewBox="0 0 24 24" width="34"><use href="#icon-info"/></svg></div>
+        <h1 class="h1">Phone sign-in is coming soon</h1>
+        <p class="body text-2">We are setting up a verified SMS provider. Please sign in with your email for now.</p>
+        <button class="btn btn-primary" style="margin-top:18px;" data-go="p2-login">Use email instead</button>
+      </div>
+    </section>
+
+    <!-- P2 · Google sign-in (pending: OAuth credentials not configured) -->
+    <section class="screen no-nav" id="p2-google">
+      <div class="app-bar">
+        <button class="icon-btn ghost" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="22"><use href="#icon-back"/></svg></button>
+        <div class="bar-title"><span class="title">Google sign-in</span></div>
+      </div>
+      <div class="pad" style="text-align:center;">
+        <div class="logo-mark" style="margin:20px auto 14px; width:64px; height:64px; border-radius:20px;"><svg viewBox="0 0 24 24" width="34"><use href="#icon-info"/></svg></div>
+        <h1 class="h1">Google sign-in is not available yet</h1>
+        <p class="body text-2">This option will appear once it has been set up. You can sign in with your email in the meantime.</p>
+        <button class="btn btn-primary" style="margin-top:18px;" data-go="p2-login">Use email instead</button>
+      </div>
+    </section>
+
+    <!-- P2 · Under 16: not eligible -->
+    <section class="screen no-nav" id="p2-under16">
+      <div class="app-bar"><div class="bar-title"><span class="title">Not eligible yet</span></div></div>
+      <div class="pad" style="text-align:center;">
+        <div class="logo-mark" style="margin:20px auto 14px; width:64px; height:64px; border-radius:20px;"><svg viewBox="0 0 24 24" width="34"><use href="#icon-shield"/></svg></div>
+        <h1 class="h1">chatcircle is for people aged 16 and over</h1>
+        <p class="body text-2">We can't create an account for you right now. Your date of birth is not stored.</p>
+        <div class="banner" style="margin-top:16px;"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-info"/></svg></span><div>If you think this is a mistake, contact support from the Help page.</div></div>
+        <button class="btn btn-ghost" style="margin-top:18px;" data-p2-action="sign-out-now">Back to sign in</button>
+      </div>
+    </section>
+
+    <!-- P2 · Account temporarily unavailable (rate limit or server error) -->
+    <section class="screen no-nav" id="p2-unavailable">
+      <div class="app-bar"><div class="bar-title"><span class="title">Please try again</span></div></div>
+      <div class="pad" style="text-align:center;">
+        <div class="logo-mark" style="margin:20px auto 14px; width:64px; height:64px; border-radius:20px;"><svg viewBox="0 0 24 24" width="34"><use href="#icon-info"/></svg></div>
+        <h1 class="h1">Too many attempts</h1>
+        <p class="body text-2">Please wait a few minutes before trying again. Your account is safe.</p>
+        <button class="btn btn-primary" style="margin-top:18px;" data-go="p2-login">Back to sign in</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== BOTTOM NAV ===================== -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item" data-tab="home"><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-home"/></svg></span><span class="label">Home</span></button>
+    <button class="nav-item" data-tab="chats"><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-chat"/></svg></span><span class="label">Chats</span></button>
+    <button class="nav-item" data-tab="discover"><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-compass"/></svg></span><span class="label">Discover</span></button>
+    <button class="nav-item" data-tab="groups"><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-groups"/></svg></span><span class="label">Groups</span></button>
+    <button class="nav-item" data-tab="profile"><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-user"/></svg></span><span class="label">Profile</span></button>
+  </nav>
+
+  <!-- ===================== CHAT THREE-DOT SHEET ===================== -->
+  <div class="sheet-scrim" id="sheetScrim" data-action="close-sheet"></div>
+  <div class="sheet" id="chatSheet">
+    <div class="grip"></div>
+    <div class="sheet-item" data-action="game-join" data-type="ttt" data-name="Tic-Tac-Toe" data-premium="0"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-gamepad"/></svg></span> Play a Game</div>
+    <div class="sheet-item" data-action="menu-nav" data-target="screen-translation"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-translate"/></svg></span> Translate Messages</div>
+    <div class="sheet-item" data-action="menu-nav" data-target="screen-language"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-globe"/></svg></span> Chat Language</div>
+    <div class="sheet-item" data-action="menu-nav" data-target="screen-theme"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-sparkles"/></svg></span> Chat Theme</div>
+    <div class="sheet-item" data-action="chat-timer-open"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-clock"/></svg></span> Chat Timer</div>
+    <div class="sheet-item" data-action="menu-nav" data-target="screen-privacy"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-shield"/></svg></span> Privacy &amp; Safety</div>
+    <div class="sheet-item danger" data-action="block"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-ban"/></svg></span> Block User</div>
+    <div class="sheet-item danger" data-action="report"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-flag"/></svg></span> Report User</div>
+  </div>
+
+  <!-- ===================== INVITE SHEET (game) ===================== -->
+  <div class="sheet-scrim" id="inviteScrim" data-action="close-sheet"></div>
+  <div class="sheet" id="inviteSheet">
+    <div class="grip"></div>
+    <div class="h2" style="margin-bottom:6px;">Invite a friend to play</div>
+    <p class="small text-2">Send a game invite to an open chat. They can accept to start the match.</p>
+    <div class="list" style="margin-top:8px;">
+      <div class="list-item" data-action="send-invite" data-name="Ananya R."><div class="avatar sm" style="background:linear-gradient(135deg,#A78BFA,#5B21B6)">AR</div><div class="li-body"><div class="li-title">Ananya R.</div></div><button class="btn tiny btn-primary">Invite</button></div>
+      <div class="list-item" data-action="send-invite" data-name="Myra R."><div class="avatar sm" style="background:linear-gradient(135deg,#FF8A7A,#FF6B6B)">MR</div><div class="li-body"><div class="li-title">Myra R.</div></div><button class="btn tiny btn-primary">Invite</button></div>
+    </div>
+  </div>
+
+  <!-- ===================== PHASE 2: LOGOUT CONFIRMATION ===================== -->
+  <div class="sheet" id="p2LogoutSheet">
+    <div class="grip"></div>
+    <div class="h2" style="margin-bottom:6px;">Log out of chatcircle?</div>
+    <p class="small text-2">You'll need your email code to sign back in. Your data stays on your account.</p>
+    <button class="btn btn-accent" style="margin-top:14px;" data-p2-action="logout-confirm">Log out</button>
+    <button class="btn btn-ghost" style="margin-top:10px;" data-p2-action="close-sheet">Cancel</button>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="phase2.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
