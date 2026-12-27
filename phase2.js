@@ -636,8 +636,21 @@
     $('p2DeleteBtn').disabled = true;
   }
 
+  /* ------------------------------ google --------------------------------- */
+  // Google sign-in only (email code and email link sign-in are not used).
+  // The Supabase session is read from the redirect back to this site.
+  async function googleSignIn() {
+    setMsg('p2LoginMsg', 'Opening Google…');
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin + window.location.pathname }
+    });
+    if (error) setMsg('p2LoginMsg', errMsg(error), true);
+  }
+
   /* ------------------------------ actions -------------------------------- */
   const ACTIONS = {
+    'google-sign-in': googleSignIn,
     'send-code': sendCode,
     'verify-code': verifyCode,
     'resend-code': resendCode,
@@ -687,7 +700,6 @@
     ['p2Day', 'p2Month', 'p2Year'].forEach((id) => {
       $(id).addEventListener('input', () => { $(id).value = $(id).value.replace(/\D/g, ''); });
     });
-    $('p2Email').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendCode(); });
     $('p2Code').addEventListener('keydown', (e) => { if (e.key === 'Enter') verifyCode(); });
     $('p2Username').addEventListener('keydown', (e) => { if (e.key === 'Enter') usernameContinue(); });
     $('p2BlockInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') blockFromInput(); });

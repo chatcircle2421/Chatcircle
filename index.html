@@ -820,16 +820,10 @@
         <div class="logo-mark" style="margin:6px auto 14px; width:64px; height:64px; border-radius:20px;"><svg viewBox="0 0 24 24" width="34"><use href="#icon-chat"/></svg></div>
         <h1 class="h1" style="text-align:center;">Welcome to chatcircle</h1>
         <p class="body" style="text-align:center;">Find Your People. Share Your Vibe.</p>
-        <div class="field" style="margin-top:22px;">
-          <label for="p2Email">Email address</label>
-          <input id="p2Email" class="input" type="email" autocomplete="email" placeholder="you@example.com" />
-        </div>
-        <p class="small" id="p2LoginMsg" style="min-height:18px; color:var(--text-2);"></p>
-        <button class="btn btn-primary" data-p2-action="send-code">Email me a login code</button>
-        <p class="tiny muted" style="text-align:center; margin-top:10px;">An 8-digit code is emailed to you. It expires after 1 hour.</p>
+        <p class="small" id="p2LoginMsg" style="min-height:18px; color:var(--text-2); margin-top:22px; text-align:center;"></p>
+        <button class="btn btn-primary" data-p2-action="google-sign-in"><svg viewBox="0 0 24 24" width="18"><use href="#icon-globe"/></svg> Continue with Google</button>
         <div class="divider"></div>
-        <div class="card flat" style="margin-bottom:10px;"><div class="row between"><div><div class="li-title" style="font-weight:700;">Phone number (OTP)</div><div class="tiny text-2">Needs an SMS provider. Not configured yet.</div></div><span class="tag">Pending</span></div></div>
-        <div class="card flat"><div class="row between"><div><div class="li-title" style="font-weight:700;">Continue with Google</div><div class="tiny text-2">Needs Google OAuth credentials. Not configured yet.</div></div><span class="tag">Pending</span></div></div>
+        <div class="card flat"><div class="row between"><div><div class="li-title" style="font-weight:700;">Phone number (OTP)</div><div class="tiny text-2">Needs an SMS provider. Not configured yet.</div></div><span class="tag">Pending</span></div></div>
         <div id="p2TestBox" style="display:none; margin-top:14px;" class="card flat"><div class="tiny text-2" style="margin-bottom:6px;">DEV ONLY – test accounts (disabled in shipped builds)</div><input id="p2TestEmail" class="input" placeholder="test email" /><input id="p2TestPass" class="input" type="password" placeholder="test password" style="margin-top:6px;" /><button class="btn btn-ghost" style="margin-top:8px;" data-p2-action="test-sign-in">Test sign in</button></div>
         <div class="banner" style="margin:16px 0 0;"><span class="ic"><svg viewBox="0 0 24 24" width="20"><use href="#icon-lock"/></svg></span><div>Your email and phone number are private. They are never shown on your public profile or to other users.</div></div>
       </div>
