@@ -9,7 +9,7 @@
 
   const cfg = window.CHATCIRCLE_CONFIG || {};
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
   const INTERESTS = ['Music', 'Art', 'Books', 'Gaming', 'Movies', 'Sports', 'Cooking', 'Travel',
